@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>McClone Construction — Structural concrete since 1975</title>
+<meta name="description" content="Half a century of structural concrete and formwork across the western United States. Hospitals, hotels, garages, civic structures. McClone delivers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23CE0E2D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+
+<!-- Cursor preview -->
+<div class="cursor-preview" id="cursorPreview">
+  <div class="cursor-preview-img" id="cursorPreviewImg"></div>
+  <div class="cursor-preview-label" id="cursorPreviewLabel">Project</div>
+</div>
+
+<!-- Floating corner nav -->
+<header class="float-nav on-dark" id="floatNav">
+  <a href="index.html" class="float-logo" aria-label="McClone home">
+    <img src="assets/mcclone-logo-dark.svg" alt="McClone Construction">
+  </a>
+  <div class="float-right">
+    <span class="float-pill">
+      <span class="live"><span class="pulse-dot"></span> <strong>14</strong> active jobs</span>
+      <span class="sep"></span>
+      <span class="live">(916) 358-5495</span>
+    </span>
+    <button class="menu-trigger" id="menuTrigger" data-magnetic>
+      <span>Menu</span>
+      <span class="bars"><span class="bar"></span><span class="bar"></span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Fullscreen menu overlay -->
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="menu-panel">
+    <div class="menu-head">
+      <a href="index.html"><img src="assets/mcclone-logo.svg" alt="McClone Construction"></a>
+      <button class="menu-close" id="menuClose">
+        <span>Close</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="menu-body">
+      <div class="menu-links">
+        <a href="index.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=800&q=80" data-title="Home" data-sub="Where every visit begins">
+          <span class="num">01</span><span class="label">Home</span><span class="desc">The studio &amp; what we do</span>
+        </a>
+        <a href="about.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" data-title="About" data-sub="50 years of pours">
+          <span class="num">02</span><span class="label">About</span><span class="desc">History, culture, leadership</span>
+        </a>
+        <a href="services.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=800&q=80" data-title="Services" data-sub="Three disciplines, one team">
+          <span class="num">03</span><span class="label">Services</span><span class="desc">Formwork · Packages · Design-assist</span>
+        </a>
+        <a href="portfolio.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=800&q=80" data-title="Portfolio" data-sub="1,108 structures and counting">
+          <span class="num">04</span><span class="label">Portfolio</span><span class="desc">Every structure we've built</span>
+        </a>
+        <a href="locations.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80" data-title="Locations" data-sub="8 offices across the West">
+          <span class="num">05</span><span class="label">Locations</span><span class="desc">CA · NV · CO · HI · UT · WA</span>
+        </a>
+        <a href="safety.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" data-title="Safety" data-sub="Top decile EMR">
+          <span class="num">06</span><span class="label">Safety</span><span class="desc">Our most important number</span>
+        </a>
+        <a href="careers.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=800&q=80" data-title="Careers" data-sub="Build with us">
+          <span class="num">07</span><span class="label">Careers</span><span class="desc">Open positions across the West</span>
+        </a>
+        <a href="contact.html" class="menu-link" data-preview="https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&q=80" data-title="Contact" data-sub="Start a project">
+          <span class="num">08</span><span class="label">Contact</span><span class="desc">Bids, RFPs, partnerships</span>
+        </a>
+      </div>
+      <aside class="menu-side">
+        <div class="menu-side-img" id="menuSideImg" style="background-image: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=800&q=80');"></div>
+        <div class="menu-side-meta">
+          <span class="label">Featured</span>
+          <span class="title" id="menuSideTitle">Currently pouring</span>
+          <span class="sub" id="menuSideSub">Maui Coast Hotel Expansion · Maui, HI</span>
+        </div>
+      </aside>
+    </div>
+    <div class="menu-foot">
+      <div class="menu-foot-left">
+        <span>5170 Hillsdale Cir, El Dorado Hills, CA</span>
+        <span>(916) 358-5495</span>
+      </div>
+      <div>
+        <a href="#">LinkedIn</a> · <a href="#">Instagram</a> · <a href="#">Facebook</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero-dark">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="hero-eyebrow"><span class="pulse-dot"></span> Structural concrete · Since 1975</span>
+      <h1 class="display word-reveal" data-reveal-on-load>
+        <span class="word">We</span> <span class="word">pour</span><br>
+        <span class="word red">concrete.</span><br>
+        <span class="word">We</span> <span class="word">pour</span><br>
+        <span class="word outline">conviction.</span>
+      </h1>
+      <p class="hero-lede reveal">Half a century of structural concrete and formwork across the western United States. Hospitals. High-rises. Civic landmarks. We're the team general contractors call when the pour is complicated, the schedule is tight, and there's no margin for getting it wrong.</p>
+      <div class="hero-actions reveal">
+        <a href="portfolio.html" class="btn btn-red" data-magnetic>
+          <span>View portfolio</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="services.html" class="btn btn-ghost-light">Our services</a>
+      </div>
+      <div class="hero-stats reveal-stagger">
+        <div class="hstat"><div class="hstat-num"><span class="counter" data-target="1108">0</span><span class="red">+</span></div><div class="hstat-label">Structures</div></div>
+        <div class="hstat"><div class="hstat-num"><span class="counter" data-target="50">0</span></div><div class="hstat-label">Years</div></div>
+        <div class="hstat"><div class="hstat-num"><span class="counter" data-target="8">0</span></div><div class="hstat-label">Offices</div></div>
+        <div class="hstat"><div class="hstat-num"><span class="counter" data-target="0.71" data-decimals="2">0</span></div><div class="hstat-label">Safety EMR</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-img" data-parallax="0.25" style="background-image: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=2000&q=80');"></div>
+      <div class="hero-visual-card reveal">
+        <div>
+          <div class="label"><span class="pulse-dot"></span> Currently pouring</div>
+          <div class="title">Maui Coast Hotel Expansion</div>
+          <div class="meta">Maui, HI · Structural package · Q2 2024 — Q3 2026</div>
+        </div>
+        <span class="badge"><span class="pulse-dot white"></span> Live</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MARQUEE ============================== -->
+<div class="marquee-stack">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">Structural Concrete Formwork</span>
+      <span class="marquee-item">Structural Concrete Packages</span>
+      <span class="marquee-item">Design-Assist Services</span>
+      <span class="marquee-item">CA · NV · CO · HI · UT · WA</span>
+      <span class="marquee-item">Best-in-class safety · Top decile EMR</span>
+      <span class="marquee-item">1,100+ structures since 1975</span>
+      <span class="marquee-item">Structural Concrete Formwork</span>
+      <span class="marquee-item">Structural Concrete Packages</span>
+      <span class="marquee-item">Design-Assist Services</span>
+      <span class="marquee-item">CA · NV · CO · HI · UT · WA</span>
+      <span class="marquee-item">Best-in-class safety · Top decile EMR</span>
+      <span class="marquee-item">1,100+ structures since 1975</span>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track reverse">
+      <span class="marquee-item">Hospitals</span>
+      <span class="marquee-item">Hotels</span>
+      <span class="marquee-item">High-rises</span>
+      <span class="marquee-item">Civic structures</span>
+      <span class="marquee-item">Parking garages</span>
+      <span class="marquee-item">Educational</span>
+      <span class="marquee-item">Medical towers</span>
+      <span class="marquee-item">Senior residences</span>
+      <span class="marquee-item">Hospitals</span>
+      <span class="marquee-item">Hotels</span>
+      <span class="marquee-item">High-rises</span>
+      <span class="marquee-item">Civic structures</span>
+      <span class="marquee-item">Parking garages</span>
+      <span class="marquee-item">Educational</span>
+      <span class="marquee-item">Medical towers</span>
+      <span class="marquee-item">Senior residences</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== PORTFOLIO PREVIEW ============================== -->
+<section class="section section-soft">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">01</span> Selected works</div>
+        <h2 class="display">The portfolio,<br><span class="red">always</span> <span class="outline">current.</span></h2>
+      </div>
+      <p class="section-sub reveal">A live record of every structure we put up — categories and project galleries draw <strong>directly from our project archive</strong>. New jobs appear automatically. No more out-of-date pages, no manual uploads.</p>
+    </div>
+
+    <div class="filter-bar reveal" data-filter-group>
+      <div class="filters">
+        <span class="chip active">All <span class="count">1,108</span></span>
+        <span class="chip">Civil / Municipal <span class="count">214</span></span>
+        <span class="chip">Education <span class="count">96</span></span>
+        <span class="chip">Garage <span class="count">187</span></span>
+        <span class="chip">Hotel / Residential <span class="count">241</span></span>
+        <span class="chip">Medical <span class="count">152</span></span>
+        <span class="chip">Office / Retail <span class="count">142</span></span>
+        <span class="chip">Utility <span class="count">76</span></span>
+      </div>
+      <div class="filter-meta">
+        <span class="live-dot"></span>
+        Showing <strong>6</strong> of <strong>1,108</strong> · <strong>Live sync</strong> · 09:42 PT
+      </div>
+    </div>
+
+    <div class="mosaic">
+      <a href="portfolio.html" class="tile span-7 reveal" data-preview="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=600&q=80" data-label="Maui Coast Hotel">
+        <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=1600&q=80');"></div>
+        <div class="tile-overlay"></div><div class="tile-frame"></div>
+        <span class="tile-num">№ 1194</span>
+        <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        <div class="tile-content">
+          <span class="tile-cat">Hotel / Residential</span>
+          <h3 class="tile-title">Maui Coast Hotel Expansion</h3>
+          <div class="tile-meta">Maui, HI <span class="dot"></span> 12,400 sq ft <span class="dot"></span> 2024</div>
+        </div>
+      </a>
+      <a href="portfolio.html" class="tile span-5 reveal" data-preview="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" data-label="Halewai'olu">
+        <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80');"></div>
+        <div class="tile-overlay"></div><div class="tile-frame"></div>
+        <span class="tile-num">№ 1155</span>
+        <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        <div class="tile-content">
+          <span class="tile-cat">Hotel / Residential</span>
+          <h3 class="tile-title">Halewai'olu Senior Residences</h3>
+          <div class="tile-meta">Honolulu, HI <span class="dot"></span> 28,800 sq ft <span class="dot"></span> 2024</div>
+        </div>
+      </a>
+      <a href="portfolio.html" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=80" data-label="4411 San Felipe">
+        <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1448630360428-65456885c650?w=900&q=80');"></div>
+        <div class="tile-overlay"></div><div class="tile-frame"></div>
+        <span class="tile-num">№ 1142</span>
+        <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        <div class="tile-content">
+          <span class="tile-cat">Office / Retail</span>
+          <h3 class="tile-title">4411 San Felipe</h3>
+          <div class="tile-meta">Houston, TX <span class="dot"></span> 2022</div>
+        </div>
+      </a>
+      <a href="portfolio.html" class="tile span-8 reveal" data-preview="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600&q=80" data-label="Sky Ala Moana">
+        <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1800&q=80');"></div>
+        <div class="tile-overlay"></div><div class="tile-frame"></div>
+        <span class="tile-num">№ 1108</span>
+        <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        <div class="tile-content">
+          <span class="tile-cat">Hotel / Residential</span>
+          <h3 class="tile-title">Sky Ala Moana</h3>
+          <div class="tile-meta">Honolulu, HI <span class="dot"></span> 96,500 sq ft <span class="dot"></span> 2022</div>
+        </div>
+      </a>
+      <a href="portfolio.html" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=600&q=80" data-label="Sacramento Civic">
+        <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=1400&q=80');"></div>
+        <div class="tile-overlay"></div><div class="tile-frame"></div>
+        <span class="tile-num">№ 1098</span>
+        <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        <div class="tile-content">
+          <span class="tile-cat">Garage</span>
+          <h3 class="tile-title">Sacramento Civic Garage</h3>
+          <div class="tile-meta">Sacramento, CA <span class="dot"></span> 7 levels <span class="dot"></span> 2023</div>
+        </div>
+      </a>
+      <a href="portfolio.html" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" data-label="Aurora Medical">
+        <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=80');"></div>
+        <div class="tile-overlay"></div><div class="tile-frame"></div>
+        <span class="tile-num">№ 1087</span>
+        <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+        <div class="tile-content">
+          <span class="tile-cat">Medical</span>
+          <h3 class="tile-title">Aurora Medical Tower</h3>
+          <div class="tile-meta">Aurora, CO <span class="dot"></span> 68,200 sq ft <span class="dot"></span> 2023</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="reveal" style="margin-top: 48px; display: flex; justify-content: center;">
+      <a href="portfolio.html" class="btn btn-ink" data-magnetic>
+        <span>View all 1,108 projects</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SERVICES ============================== -->
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-head" style="border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 32px;">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">02</span> What we build</div>
+        <h2 class="display">Three services.<br><span class="outline">One</span> <span class="red">discipline.</span></h2>
+      </div>
+      <p class="section-sub reveal">Whether you bring us a complete structural package, a complex formwork problem, or an early-stage design that needs a constructibility check — <strong>we're the team that has poured exactly that, before.</strong></p>
+    </div>
+    <div class="services-grid">
+      <div class="service service-dark reveal">
+        <div class="service-num">01</div>
+        <h3>Structural concrete formwork</h3>
+        <p>Engineered formwork built to fit the project condition. Lift drawings, layout, sequencing — every shop drawing backed by 50 years of complex pours and tight tolerances.</p>
+        <a href="services.html" class="service-link">Learn more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service service-dark reveal">
+        <div class="service-num">02</div>
+        <h3>Structural concrete packages</h3>
+        <p>Turnkey concrete with one accountable partner. Suppliers, subs, schedule, quality — managed start to finish so the GC and owner deal with one team and one number.</p>
+        <a href="services.html" class="service-link">Learn more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service service-dark reveal">
+        <div class="service-num">03</div>
+        <h3>Design-assist services</h3>
+        <p>Bring us in early. Our engineers de-risk schedule, constructibility, and cost — closing the gap between architectural intent and what actually gets poured on site.</p>
+        <a href="services.html" class="service-link">Learn more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT TEASER ============================== -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">03</span> About McClone</div>
+        <h2 class="display">Strength of a <span class="red">large</span> firm.<br><span class="outline">Flexibility</span> of a small one.</h2>
+      </div>
+      <p class="section-sub reveal">Since 1975, McClone has built more than <strong>1,100 structures</strong> across eight western states. We possess the resources, network, and history of a large company — with the personality and accountability of a small one.</p>
+    </div>
+    <div class="card-grid-3">
+      <div class="feature-card reveal">
+        <h3>50 years of <span style="color:var(--red);">pours</span></h3>
+        <p>Founded in 1975 in El Dorado Hills, California. Half a century of structural concrete craftsmanship, refined job by job. The same family-driven values that started the company still run it.</p>
+      </div>
+      <div class="feature-card reveal">
+        <h3>Eight offices, <span style="color:var(--red);">one team</span></h3>
+        <p>From Honolulu to Houston, Reno to Aurora — McClone runs eight regional offices that share resources, equipment, and crews. You get the local response of a small firm with the bench depth of a large one.</p>
+      </div>
+      <div class="feature-card reveal">
+        <h3>Safety as a <span style="color:var(--red);">core value</span></h3>
+        <p>An EMR of 0.71 puts us in the top decile of construction firms nationally. Industry-leading training, proven mitigation strategies, and a culture where stopping the work for safety is non-negotiable.</p>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top: 40px; display: flex; justify-content: center;">
+      <a href="about.html" class="btn btn-ghost" data-magnetic>
+        <span>Read our story</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== STAT BAND ============================== -->
+<section class="stat-block">
+  <div class="section-inner">
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="1108">0</span><span class="red">+</span></div><div class="stat-label">Structures completed</div></div>
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="50">0</span></div><div class="stat-label">Years in business</div></div>
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="14">0</span></div><div class="stat-label">Active jobs today</div></div>
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="0.71" data-decimals="2">0</span></div><div class="stat-label">Safety EMR · Top decile</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== OUTRO ============================== -->
+<section class="outro">
+  <div class="outro-inner">
+    <h2 class="reveal">Built<br><span class="red">to</span> <span class="stroke">last.</span></h2>
+    <div class="outro-row reveal">
+      <p>Have a structure on the boards? Send us drawings, a scope, or just a sketch — our pre-construction team responds within 48 hours.</p>
+      <a href="contact.html" class="btn btn-red" data-magnetic>
+        <span>Start a project</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mcclone-logo.svg" alt="McClone Construction">
+      <p>Personalized structural concrete services across the western United States. Since 1975.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="safety.html">Safety</a></li><li><a href="locations.html">Locations</a></li><li><a href="careers.html">Careers</a></li></ul>
+    </div>
+    <div>
+      <h4>Work</h4>
+      <ul><li><a href="portfolio.html">Portfolio</a></li><li>By category</li><li>By region</li><li>MCC Connects</li></ul>
+    </div>
+    <div>
+      <h4>Corporate</h4>
+      <ul><li>5170 Hillsdale Cir</li><li>Suite B</li><li>El Dorado Hills, CA</li><li>(916) 358-5495</li></ul>
+    </div>
+    <div>
+      <h4>Licenses</h4>
+      <ul><li>CA · NV · CO</li><li>HI · UT · WA</li><li>OR · ID · TX</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 McClone Construction Company · All rights reserved</span>
+    <span>Designed &amp; built 2026 · CA #668990 A, B, C-8</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

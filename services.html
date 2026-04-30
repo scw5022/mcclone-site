@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — McClone Construction</title>
+<meta name="description" content="Structural concrete formwork, structural concrete packages, and design-assist services across the western United States.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23CE0E2D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+<style>
+  .service-deep { padding: 96px var(--pad-x); border-bottom: 1px solid var(--line); }
+  .service-deep:nth-child(even) { background: var(--bg-soft); }
+  .service-deep-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .service-deep:nth-child(even) .service-deep-inner { direction: rtl; }
+  .service-deep:nth-child(even) .service-deep-inner > * { direction: ltr; }
+  .service-deep-img { aspect-ratio: 4/5; background-size: cover; background-position: center; background-color: var(--ink); }
+  .service-deep-content { max-width: 580px; }
+  .service-deep-num { font-family: 'Saira Condensed', sans-serif; font-weight: 700; font-size: 96px; color: var(--red); line-height: 1; letter-spacing: -0.03em; margin-bottom: 24px; }
+  .service-deep h2.display { font-size: clamp(40px, 5vw, 76px); margin-bottom: 24px; }
+  .service-deep p.lead { font-size: 18px; line-height: 1.55; color: var(--slate); margin-bottom: 32px; }
+  .capability-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; padding-top: 24px; border-top: 1px solid var(--line); margin-bottom: 28px; }
+  .capability { display: flex; gap: 12px; align-items: start; padding: 10px 0; font-size: 14px; line-height: 1.5; }
+  .capability::before { content: ''; width: 6px; height: 6px; background: var(--red); border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+  .process { padding: 96px var(--pad-x); background: var(--ink); color: #fff; }
+  .process-inner { max-width: var(--max); margin: 0 auto; }
+  .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--line-dark); }
+  .process-step { padding: 32px 24px 32px 0; border-right: 1px solid var(--line-dark); }
+  .process-step:nth-child(n+2) { padding-left: 24px; }
+  .process-step:last-child { border-right: none; padding-right: 0; }
+  .process-step .step-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 0.06em; margin-bottom: 16px; }
+  .process-step h4 { font-family: 'Saira Condensed', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; margin-bottom: 10px; line-height: 1.1; }
+  .process-step p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.55; }
+  @media (max-width: 1024px) {
+    .service-deep-inner { grid-template-columns: 1fr; gap: 32px; direction: ltr !important; }
+    .service-deep:nth-child(even) .service-deep-inner > * { direction: ltr; }
+    .capability-list { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr; }
+    .process-step { padding: 24px 0 !important; border-right: none; border-bottom: 1px solid var(--line-dark); }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+<div class="cursor-preview" id="cursorPreview"><div class="cursor-preview-img" id="cursorPreviewImg"></div><div class="cursor-preview-label" id="cursorPreviewLabel">Project</div></div>
+
+<header class="float-nav" id="floatNav">
+  <a href="index.html" class="float-logo"><img src="assets/mcclone-logo-dark.svg" alt="McClone Construction"></a>
+  <div class="float-right">
+    <span class="float-pill"><span class="live"><span class="pulse-dot"></span> <strong>14</strong> active jobs</span><span class="sep"></span><span class="live">(916) 358-5495</span></span>
+    <button class="menu-trigger" id="menuTrigger" data-magnetic><span>Menu</span><span class="bars"><span class="bar"></span><span class="bar"></span></span></button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="menu-panel">
+    <div class="menu-head">
+      <a href="index.html"><img src="assets/mcclone-logo.svg" alt="McClone Construction"></a>
+      <button class="menu-close" id="menuClose"><span>Close</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="menu-body">
+      <div class="menu-links">
+        <a href="index.html" class="menu-link"><span class="num">01</span><span class="label">Home</span><span class="desc">The studio &amp; what we do</span></a>
+        <a href="about.html" class="menu-link"><span class="num">02</span><span class="label">About</span><span class="desc">History, culture, leadership</span></a>
+        <a href="services.html" class="menu-link"><span class="num">03</span><span class="label">Services</span><span class="desc">Formwork · Packages · Design-assist</span></a>
+        <a href="portfolio.html" class="menu-link"><span class="num">04</span><span class="label">Portfolio</span><span class="desc">Every structure we've built</span></a>
+        <a href="locations.html" class="menu-link"><span class="num">05</span><span class="label">Locations</span><span class="desc">CA · NV · CO · HI · UT · WA</span></a>
+        <a href="safety.html" class="menu-link"><span class="num">06</span><span class="label">Safety</span><span class="desc">Our most important number</span></a>
+        <a href="careers.html" class="menu-link"><span class="num">07</span><span class="label">Careers</span><span class="desc">Open positions across the West</span></a>
+        <a href="contact.html" class="menu-link"><span class="num">08</span><span class="label">Contact</span><span class="desc">Bids, RFPs, partnerships</span></a>
+      </div>
+      <aside class="menu-side">
+        <div class="menu-side-img" id="menuSideImg" style="background-image: url('https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=800&q=80');"></div>
+        <div class="menu-side-meta">
+          <span class="label">Featured</span>
+          <span class="title" id="menuSideTitle">Services</span>
+          <span class="sub" id="menuSideSub">Three disciplines, one team</span>
+        </div>
+      </aside>
+    </div>
+    <div class="menu-foot">
+      <div class="menu-foot-left"><span>5170 Hillsdale Cir, El Dorado Hills, CA</span><span>(916) 358-5495</span></div>
+      <div><a href="#">LinkedIn</a> · <a href="#">Instagram</a> · <a href="#">Facebook</a></div>
+    </div>
+  </div>
+</div>
+
+<section class="hero-light">
+  <div class="hero-light-inner">
+    <div class="hero-light-meta"><span class="red">M03</span><span class="sep"></span><span>Services</span><span>·</span><span>Three disciplines</span></div>
+    <h1 class="display word-reveal" data-reveal-on-load>
+      <span class="word">Three</span> <span class="word red">services.</span><br>
+      <span class="word">One</span> <span class="word outline">discipline.</span>
+    </h1>
+    <div class="hero-light-row">
+      <p class="hero-light-lede reveal">Whether you bring us a complete structural package, a complex formwork problem, or an early-stage design that needs a constructibility check — <strong>we're the team that has poured exactly that, before.</strong> Pick the engagement that fits your project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Service 01 -->
+<section class="service-deep">
+  <div class="service-deep-inner">
+    <div class="service-deep-img reveal" style="background-image: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200&q=80');"></div>
+    <div class="service-deep-content reveal">
+      <div class="service-deep-num">01</div>
+      <h2 class="display">Structural concrete <span class="red">formwork</span></h2>
+      <p class="lead">Engineered formwork, built to fit the project condition — not retrofitted from a stock catalog. Every shop drawing reflects 50 years of complex pours and tight tolerances.</p>
+      <div class="capability-list">
+        <div class="capability">Formwork design &amp; engineering</div>
+        <div class="capability">Lift drawings &amp; pour sequencing</div>
+        <div class="capability">Custom fabrication</div>
+        <div class="capability">Self-climbing systems</div>
+        <div class="capability">Slab &amp; deck formwork</div>
+        <div class="capability">Wall &amp; column systems</div>
+        <div class="capability">Round &amp; complex geometries</div>
+        <div class="capability">Post-tensioned support</div>
+      </div>
+      <a href="contact.html" class="btn btn-ink" data-magnetic>
+        <span>Discuss formwork</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Service 02 -->
+<section class="service-deep">
+  <div class="service-deep-inner">
+    <div class="service-deep-img reveal" style="background-image: url('https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1200&q=80');"></div>
+    <div class="service-deep-content reveal">
+      <div class="service-deep-num">02</div>
+      <h2 class="display">Structural concrete <span class="red">packages</span></h2>
+      <p class="lead">Turnkey concrete with one accountable partner. Suppliers, subs, schedule, quality — all managed start-to-finish. The GC and owner deal with one team, one set of drawings, one number.</p>
+      <div class="capability-list">
+        <div class="capability">Full structural packages</div>
+        <div class="capability">Material procurement</div>
+        <div class="capability">Subcontractor management</div>
+        <div class="capability">Reinforcement coordination</div>
+        <div class="capability">Schedule &amp; logistics</div>
+        <div class="capability">Quality control programs</div>
+        <div class="capability">Owner-direct delivery</div>
+        <div class="capability">Single point of accountability</div>
+      </div>
+      <a href="contact.html" class="btn btn-ink" data-magnetic>
+        <span>Get a package quote</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Service 03 -->
+<section class="service-deep">
+  <div class="service-deep-inner">
+    <div class="service-deep-img reveal" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80');"></div>
+    <div class="service-deep-content reveal">
+      <div class="service-deep-num">03</div>
+      <h2 class="display"><span class="red">Design-assist</span> services</h2>
+      <p class="lead">Bring us in early. Our engineers and designers de-risk the schedule, the constructibility, and the cost — closing the gap between architectural intent and what actually gets poured on site.</p>
+      <div class="capability-list">
+        <div class="capability">Constructibility review</div>
+        <div class="capability">Conceptual estimating</div>
+        <div class="capability">Value-engineering</div>
+        <div class="capability">Schedule de-risking</div>
+        <div class="capability">Material optimization</div>
+        <div class="capability">Pour sequence planning</div>
+        <div class="capability">BIM coordination</div>
+        <div class="capability">Owner / architect partnership</div>
+      </div>
+      <a href="contact.html" class="btn btn-ink" data-magnetic>
+        <span>Engage early</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process">
+  <div class="process-inner">
+    <div class="section-head" style="grid-template-columns: 1.4fr 1fr; padding-bottom: 32px; border-bottom: 1px solid var(--line-dark); margin-bottom: 0;">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">04</span> Process</div>
+        <h2 class="display" style="color:#fff;">From <span class="red">concept</span><br>to <span class="outline">cure.</span></h2>
+      </div>
+      <p class="section-sub reveal" style="color:rgba(255,255,255,0.7);">Every McClone project moves through the same five-stage process — refined over <strong style="color:#fff;">1,108 pours</strong>. It's how we hold schedule, hold tolerance, and hold the GC's confidence start to finish.</p>
+    </div>
+    <div class="process-grid reveal-stagger" style="margin-top: 56px;">
+      <div class="process-step"><div class="step-num">/01</div><h4>Discover</h4><p>Pre-con team reads the drawings, walks the site, asks the questions the bid documents don't answer.</p></div>
+      <div class="process-step"><div class="step-num">/02</div><h4>Design</h4><p>Formwork engineering. Lift drawings. Pour sequencing. Constructibility tradeoffs documented and resolved.</p></div>
+      <div class="process-step"><div class="step-num">/03</div><h4>Mobilize</h4><p>Equipment staged. Crews assigned. Suppliers locked. Safety plan filed and walked with the GC.</p></div>
+      <div class="process-step"><div class="step-num">/04</div><h4>Pour</h4><p>Execution. Daily QA/QC. Real-time schedule reporting. We hit the dates we committed to.</p></div>
+      <div class="process-step"><div class="step-num">/05</div><h4>Close out</h4><p>Punch. As-builts. Closeout docs. Photos archived to project record (and to this website automatically).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="outro-inner">
+    <h2 class="reveal">Pick a <span class="red">service.</span><br><span class="stroke">Or pick all three.</span></h2>
+    <div class="outro-row reveal">
+      <p>Most McClone engagements span more than one service — design-assist becomes a package, packages absorb formwork. Tell us where the project is and we'll tell you what fits.</p>
+      <a href="contact.html" class="btn btn-red" data-magnetic>
+        <span>Talk to pre-con</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mcclone-logo.svg" alt="McClone Construction">
+      <p>Personalized structural concrete services across the western United States. Since 1975.</p>
+    </div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="safety.html">Safety</a></li><li><a href="locations.html">Locations</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+    <div><h4>Work</h4><ul><li><a href="portfolio.html">Portfolio</a></li><li>By category</li><li>By region</li><li>MCC Connects</li></ul></div>
+    <div><h4>Corporate</h4><ul><li>5170 Hillsdale Cir</li><li>Suite B</li><li>El Dorado Hills, CA</li><li>(916) 358-5495</li></ul></div>
+    <div><h4>Licenses</h4><ul><li>CA · NV · CO</li><li>HI · UT · WA</li><li>OR · ID · TX</li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 McClone Construction Company</span><span>Services · Formwork · Packages · Design-assist</span></div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

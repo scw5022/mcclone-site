@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — McClone Construction</title>
+<meta name="description" content="50 years of structural concrete since 1975. Our story, our people, our values.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23CE0E2D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+<style>
+  .timeline { padding: 96px var(--pad-x); background: var(--ink); color: #fff; overflow: hidden; }
+  .timeline-inner { max-width: var(--max); margin: 0 auto; }
+  .timeline-track { position: relative; padding: 56px 0 24px; }
+  .timeline-track::before { content: ''; position: absolute; top: 80px; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.15); }
+  .timeline-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+  .timeline-step { position: relative; padding-top: 96px; }
+  .timeline-step::before { content: ''; position: absolute; top: 74px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--ink); }
+  .timeline-year { font-family: 'Saira Condensed', sans-serif; font-size: 36px; font-weight: 700; color: var(--red); line-height: 1; margin-bottom: 12px; text-align: center; letter-spacing: -0.01em; }
+  .timeline-step h4 { font-family: 'Saira Condensed', sans-serif; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1.15; margin-bottom: 8px; text-align: center; }
+  .timeline-step p { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; text-align: center; }
+  .values { padding: 96px var(--pad-x); background: var(--bg-soft); }
+  .values-inner { max-width: var(--max); margin: 0 auto; }
+  .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); margin-top: 32px; }
+  .value-cell { padding: 32px; border-right: 1px solid var(--line); background: var(--bg); transition: background 0.3s; }
+  .value-cell:last-child { border-right: none; }
+  .value-cell:hover { background: var(--bg-soft); }
+  .value-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 0.06em; margin-bottom: 16px; }
+  .value-cell h3 { font-family: 'Saira Condensed', sans-serif; font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1.05; margin-bottom: 10px; }
+  .value-cell p { font-size: 14px; color: var(--slate); line-height: 1.55; }
+  .leadership-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .leader { cursor: pointer; }
+  .leader-img { aspect-ratio: 4/5; background-size: cover; background-position: center; background-color: var(--concrete-2); margin-bottom: 16px; transition: transform 0.5s var(--ease-out); }
+  .leader:hover .leader-img { transform: scale(1.02); }
+  .leader-name { font-family: 'Saira Condensed', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; }
+  .leader-title { font-size: 13px; color: var(--slate-2); margin-top: 2px; }
+  @media (max-width: 1024px) {
+    .timeline-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .timeline-track::before { display: none; }
+    .timeline-step { padding-top: 0; }
+    .timeline-step::before { display: none; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .value-cell:nth-child(2) { border-right: none; }
+    .leadership-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .timeline-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .value-cell { border-right: none; border-bottom: 1px solid var(--line); }
+    .value-cell:last-child { border-bottom: none; }
+    .leadership-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+<div class="cursor-preview" id="cursorPreview"><div class="cursor-preview-img" id="cursorPreviewImg"></div><div class="cursor-preview-label" id="cursorPreviewLabel">Project</div></div>
+
+<header class="float-nav" id="floatNav">
+  <a href="index.html" class="float-logo"><img src="assets/mcclone-logo-dark.svg" alt="McClone Construction"></a>
+  <div class="float-right">
+    <span class="float-pill"><span class="live"><span class="pulse-dot"></span> <strong>14</strong> active jobs</span><span class="sep"></span><span class="live">(916) 358-5495</span></span>
+    <button class="menu-trigger" id="menuTrigger" data-magnetic><span>Menu</span><span class="bars"><span class="bar"></span><span class="bar"></span></span></button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="menu-panel">
+    <div class="menu-head"><a href="index.html"><img src="assets/mcclone-logo.svg" alt="McClone"></a><button class="menu-close" id="menuClose"><span>Close</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="menu-body">
+      <div class="menu-links">
+        <a href="index.html" class="menu-link"><span class="num">01</span><span class="label">Home</span><span class="desc">The studio &amp; what we do</span></a>
+        <a href="about.html" class="menu-link"><span class="num">02</span><span class="label">About</span><span class="desc">History, culture, leadership</span></a>
+        <a href="services.html" class="menu-link"><span class="num">03</span><span class="label">Services</span><span class="desc">Formwork · Packages · Design-assist</span></a>
+        <a href="portfolio.html" class="menu-link"><span class="num">04</span><span class="label">Portfolio</span><span class="desc">Every structure we've built</span></a>
+        <a href="locations.html" class="menu-link"><span class="num">05</span><span class="label">Locations</span><span class="desc">CA · NV · CO · HI · UT · WA</span></a>
+        <a href="safety.html" class="menu-link"><span class="num">06</span><span class="label">Safety</span><span class="desc">Our most important number</span></a>
+        <a href="careers.html" class="menu-link"><span class="num">07</span><span class="label">Careers</span><span class="desc">Open positions across the West</span></a>
+        <a href="contact.html" class="menu-link"><span class="num">08</span><span class="label">Contact</span><span class="desc">Bids, RFPs, partnerships</span></a>
+      </div>
+      <aside class="menu-side">
+        <div class="menu-side-img" id="menuSideImg" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80');"></div>
+        <div class="menu-side-meta"><span class="label">Featured</span><span class="title" id="menuSideTitle">About</span><span class="sub" id="menuSideSub">50 years of pours</span></div>
+      </aside>
+    </div>
+    <div class="menu-foot">
+      <div class="menu-foot-left"><span>5170 Hillsdale Cir, El Dorado Hills, CA</span><span>(916) 358-5495</span></div>
+      <div><a href="#">LinkedIn</a> · <a href="#">Instagram</a> · <a href="#">Facebook</a></div>
+    </div>
+  </div>
+</div>
+
+<section class="hero-light">
+  <div class="hero-light-inner">
+    <div class="hero-light-meta"><span class="red">M02</span><span class="sep"></span><span>About</span><span>·</span><span>Established 1975</span></div>
+    <h1 class="display word-reveal" data-reveal-on-load>
+      <span class="word red">50 years</span><br>
+      <span class="word">of</span> <span class="word">pours.</span><br>
+      <span class="word outline">One</span> <span class="word">family.</span>
+    </h1>
+    <div class="hero-light-row">
+      <p class="hero-light-lede reveal">Founded 1975 in El Dorado Hills, California. Half a century of structural concrete craftsmanship, refined job by job. The same family-driven values that started McClone still run it — <strong>strength of a large company, flexibility of a small one.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline">
+  <div class="timeline-inner">
+    <div class="section-head" style="grid-template-columns: 1.4fr 1fr; padding-bottom: 32px; border-bottom: 1px solid var(--line-dark); margin-bottom: 0;">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">01</span> The arc</div>
+        <h2 class="display" style="color: #fff;">Five decades.<br><span class="red">Six</span> <span class="outline">milestones.</span></h2>
+      </div>
+      <p class="section-sub reveal" style="color: rgba(255,255,255,0.7);">Each stage of McClone's growth was driven by a single belief: <strong style="color:#fff;">do hard pours well</strong>, and the work follows you.</p>
+    </div>
+    <div class="timeline-track">
+      <div class="timeline-grid reveal-stagger">
+        <div class="timeline-step"><div class="timeline-year">1975</div><h4>Founded</h4><p>El Dorado Hills, CA. Two trucks and a phone.</p></div>
+        <div class="timeline-step"><div class="timeline-year">1985</div><h4>First high-rise</h4><p>Sacramento mid-rise office. Repeat client.</p></div>
+        <div class="timeline-step"><div class="timeline-year">1995</div><h4>Reno office</h4><p>Crossing state lines. Hospital work begins.</p></div>
+        <div class="timeline-step"><div class="timeline-year">2005</div><h4>Hawaii expansion</h4><p>Honolulu office. Hotel + residential boom.</p></div>
+        <div class="timeline-step"><div class="timeline-year">2015</div><h4>1,000th project</h4><p>Eight states. Multi-region team.</p></div>
+        <div class="timeline-step"><div class="timeline-year">2025</div><h4>50 years</h4><p>1,108 structures. Same first principles.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="values">
+  <div class="values-inner">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">02</span> What we believe</div>
+        <h2 class="display">Four <span class="red">values.</span><br><span class="outline">Non-negotiable.</span></h2>
+      </div>
+      <p class="section-sub reveal">These aren't poster words. They show up in how bids are scoped, how crews are run, how disputes are resolved, and which clients we say no to. <strong>Every team member can recite them.</strong></p>
+    </div>
+    <div class="values-grid reveal-stagger">
+      <div class="value-cell"><div class="value-num">/01</div><h3>Safety</h3><p>The lifeblood of the company. Every other value depends on this one. We stop work for safety, every time, no exceptions.</p></div>
+      <div class="value-cell"><div class="value-num">/02</div><h3>Quality</h3><p>Tight tolerances. Clean joints. Pours that look as good thirty years later as the day they cured.</p></div>
+      <div class="value-cell"><div class="value-num">/03</div><h3>Integrity</h3><p>Hard conversations early. The number we bid is the number we deliver. We tell clients hard truths.</p></div>
+      <div class="value-cell"><div class="value-num">/04</div><h3>Performance</h3><p>On time. On schedule. On budget. The reason GCs put us back on the next job before this one cures.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">03</span> Leadership</div>
+        <h2 class="display">The team that <span class="red">owns</span><br>the <span class="outline">accountability.</span></h2>
+      </div>
+      <p class="section-sub reveal">McClone is run by people who pour concrete, not people who only manage spreadsheets. Every executive has spent time with rebar in their hands.</p>
+    </div>
+    <div class="leadership-grid">
+      <div class="leader reveal"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80');"></div><div class="leader-name">James McClone</div><div class="leader-title">President &amp; CEO</div></div>
+      <div class="leader reveal"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80');"></div><div class="leader-name">Maria Reyes</div><div class="leader-title">VP of Operations</div></div>
+      <div class="leader reveal"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80');"></div><div class="leader-name">David Park</div><div class="leader-title">VP of Pre-Construction</div></div>
+      <div class="leader reveal"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80');"></div><div class="leader-name">Sarah Lieber</div><div class="leader-title">Director of Safety</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stat-block">
+  <div class="section-inner">
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="1108">0</span><span class="red">+</span></div><div class="stat-label">Structures completed</div></div>
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="50">0</span></div><div class="stat-label">Years in business</div></div>
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="380">0</span></div><div class="stat-label">Team members</div></div>
+      <div class="stat-cell"><div class="stat-num"><span class="counter" data-target="0.71" data-decimals="2">0</span></div><div class="stat-label">Safety EMR · Top decile</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="outro-inner">
+    <h2 class="reveal">Want to <br><span class="red">work with</span> <span class="stroke">us?</span></h2>
+    <div class="outro-row reveal">
+      <p>For new bid invitations, partnership conversations, or just to walk a job — talk to our pre-construction team. We respond within 48 hours.</p>
+      <a href="contact.html" class="btn btn-red" data-magnetic><span>Get in touch</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mcclone-logo.svg" alt="McClone Construction">
+      <p>Personalized structural concrete services across the western United States. Since 1975.</p>
+    </div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="safety.html">Safety</a></li><li><a href="locations.html">Locations</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+    <div><h4>Work</h4><ul><li><a href="portfolio.html">Portfolio</a></li><li>By category</li><li>By region</li><li>MCC Connects</li></ul></div>
+    <div><h4>Corporate</h4><ul><li>5170 Hillsdale Cir</li><li>Suite B</li><li>El Dorado Hills, CA</li><li>(916) 358-5495</li></ul></div>
+    <div><h4>Licenses</h4><ul><li>CA · NV · CO</li><li>HI · UT · WA</li><li>OR · ID · TX</li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 McClone Construction Company</span><span>About · 50 years</span></div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

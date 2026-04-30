@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — McClone Construction</title>
+<meta name="description" content="Start a project with McClone. Bid invitations, RFPs, partnerships. We respond within 48 hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23CE0E2D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+<style>
+  .contact-section { padding: 64px var(--pad-x) 96px; }
+  .contact-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact-form { background: var(--bg); padding: 40px; border: 1px solid var(--line); }
+  .form-head { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+  .form-head h2 { font-family: 'Saira Condensed', sans-serif; font-size: 36px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1; margin-bottom: 8px; }
+  .form-head h2 .red { color: var(--red); }
+  .form-head p { font-size: 14px; color: var(--slate); }
+  .form-submit { display: flex; justify-content: flex-end; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .contact-info-stack { display: flex; flex-direction: column; gap: 32px; }
+  .contact-card { padding: 28px; background: var(--bg-soft); border-left: 3px solid var(--red); }
+  .contact-card-key { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .contact-card h3 { font-family: 'Saira Condensed', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1.05; margin-bottom: 8px; }
+  .contact-card p { font-size: 14px; color: var(--slate); line-height: 1.55; margin-bottom: 12px; }
+  .contact-card a { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+  .contact-card a:hover { color: var(--red); border-color: var(--red); }
+  .response-strip { padding: 24px var(--pad-x); background: var(--ink); color: #fff; }
+  .response-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .response-inner .live { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .response-inner .live strong { color: var(--red); font-weight: 600; }
+  .response-inner .meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; }
+  @media (max-width: 1024px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 32px; }
+    .contact-form { padding: 32px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+<div class="cursor-preview" id="cursorPreview"><div class="cursor-preview-img" id="cursorPreviewImg"></div><div class="cursor-preview-label" id="cursorPreviewLabel">Project</div></div>
+
+<header class="float-nav" id="floatNav">
+  <a href="index.html" class="float-logo"><img src="assets/mcclone-logo-dark.svg" alt="McClone Construction"></a>
+  <div class="float-right">
+    <span class="float-pill"><span class="live"><span class="pulse-dot"></span> <strong>14</strong> active jobs</span><span class="sep"></span><span class="live">(916) 358-5495</span></span>
+    <button class="menu-trigger" id="menuTrigger" data-magnetic><span>Menu</span><span class="bars"><span class="bar"></span><span class="bar"></span></span></button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="menu-panel">
+    <div class="menu-head"><a href="index.html"><img src="assets/mcclone-logo.svg" alt="McClone"></a><button class="menu-close" id="menuClose"><span>Close</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="menu-body">
+      <div class="menu-links">
+        <a href="index.html" class="menu-link"><span class="num">01</span><span class="label">Home</span><span class="desc">The studio &amp; what we do</span></a>
+        <a href="about.html" class="menu-link"><span class="num">02</span><span class="label">About</span><span class="desc">History, culture, leadership</span></a>
+        <a href="services.html" class="menu-link"><span class="num">03</span><span class="label">Services</span><span class="desc">Formwork · Packages · Design-assist</span></a>
+        <a href="portfolio.html" class="menu-link"><span class="num">04</span><span class="label">Portfolio</span><span class="desc">Every structure we've built</span></a>
+        <a href="locations.html" class="menu-link"><span class="num">05</span><span class="label">Locations</span><span class="desc">CA · NV · CO · HI · UT · WA</span></a>
+        <a href="safety.html" class="menu-link"><span class="num">06</span><span class="label">Safety</span><span class="desc">Our most important number</span></a>
+        <a href="careers.html" class="menu-link"><span class="num">07</span><span class="label">Careers</span><span class="desc">Open positions across the West</span></a>
+        <a href="contact.html" class="menu-link"><span class="num">08</span><span class="label">Contact</span><span class="desc">Bids, RFPs, partnerships</span></a>
+      </div>
+      <aside class="menu-side">
+        <div class="menu-side-img" id="menuSideImg" style="background-image: url('https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&q=80');"></div>
+        <div class="menu-side-meta"><span class="label">Featured</span><span class="title" id="menuSideTitle">Contact</span><span class="sub" id="menuSideSub">Start a project</span></div>
+      </aside>
+    </div>
+    <div class="menu-foot">
+      <div class="menu-foot-left"><span>5170 Hillsdale Cir, El Dorado Hills, CA</span><span>(916) 358-5495</span></div>
+      <div><a href="#">LinkedIn</a> · <a href="#">Instagram</a> · <a href="#">Facebook</a></div>
+    </div>
+  </div>
+</div>
+
+<section class="hero-light">
+  <div class="hero-light-inner">
+    <div class="hero-light-meta"><span class="red">M08</span><span class="sep"></span><span>Contact</span><span>·</span><span>48-hour response</span></div>
+    <h1 class="display word-reveal" data-reveal-on-load>
+      <span class="word">Let's</span><br>
+      <span class="word red">build.</span>
+    </h1>
+    <div class="hero-light-row">
+      <p class="hero-light-lede reveal">RFPs, bid invitations, design-assist conversations, partnership inquiries — <strong>send the form below or pick the right team directly.</strong> We respond to every message within 48 hours, often within the same business day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Live response strip -->
+<div class="response-strip">
+  <div class="response-inner">
+    <span class="live"><span class="pulse-dot green"></span> <strong>Currently responding within 11 hours on average</strong></span>
+    <span class="meta">UPDATED 09:42 PT · BASED ON LAST 30 DAYS</span>
+  </div>
+</div>
+
+<!-- Form + Direct contacts -->
+<section class="contact-section">
+  <div class="contact-inner">
+    <form class="contact-form reveal" onsubmit="event.preventDefault(); alert('Demo form — would submit to McClone in production.');">
+      <div class="form-head">
+        <h2>Start a <span class="red">project.</span></h2>
+        <p>For RFPs, bid invitations, and project intros. Use the cards on the right for specific teams.</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row"><label>First name</label><input class="form-input" type="text" required placeholder="James"></div>
+        <div class="form-row"><label>Last name</label><input class="form-input" type="text" required placeholder="Carter"></div>
+        <div class="form-row"><label>Email</label><input class="form-input" type="email" required placeholder="james@example.com"></div>
+        <div class="form-row"><label>Phone</label><input class="form-input" type="tel" placeholder="(555) 555-5555"></div>
+        <div class="form-row full"><label>Company</label><input class="form-input" type="text" placeholder="Carter Construction"></div>
+        <div class="form-row full">
+          <label>Project type</label>
+          <select class="form-select">
+            <option>Hotel / Residential</option>
+            <option>Medical</option>
+            <option>Garage</option>
+            <option>Office / Retail</option>
+            <option>Education</option>
+            <option>Civil / Municipal</option>
+            <option>Utility</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row full">
+          <label>Engagement</label>
+          <select class="form-select">
+            <option>Bid invitation / RFP</option>
+            <option>Design-assist conversation</option>
+            <option>Pre-construction estimate</option>
+            <option>Partnership inquiry</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <div class="form-row full">
+          <label>Tell us about the project</label>
+          <textarea class="form-textarea" placeholder="Site location, scope, timing, anything you'd like our pre-con team to know..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn btn-red" data-magnetic>
+          <span>Send to pre-con</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="contact-info-stack">
+      <div class="contact-card reveal">
+        <div class="contact-card-key">/01 Pre-construction</div>
+        <h3>Bids &amp; RFPs</h3>
+        <p>Bid documents, addenda, qualifications. Standard 48-hour acknowledgment, then a sit-down within five business days.</p>
+        <a href="mailto:precon@mcclone.net">precon@mcclone.net</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-card-key">/02 Estimating</div>
+        <h3>Conceptual estimates</h3>
+        <p>Early-stage budgets. ROM numbers. Owner pricing exercises. We give defensible numbers fast.</p>
+        <a href="mailto:estimating@mcclone.net">estimating@mcclone.net</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-card-key">/03 Careers</div>
+        <h3>Job applications</h3>
+        <p>Resume submissions, internship inquiries, and people who think they should work here but don't see a posting that fits.</p>
+        <a href="mailto:careers@mcclone.net">careers@mcclone.net</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-card-key">/04 Media &amp; PR</div>
+        <h3>Press inquiries</h3>
+        <p>Project features, executive interviews, photography permissions. Same-day response on time-sensitive requests.</p>
+        <a href="mailto:press@mcclone.net">press@mcclone.net</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-card-key">/05 Direct line</div>
+        <h3>Corporate office</h3>
+        <p><strong style="color:var(--ink);">5170 Hillsdale Circle, Suite B</strong><br>El Dorado Hills, CA 95762</p>
+        <a href="tel:9163585495">(916) 358-5495</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="outro-inner">
+    <h2 class="reveal">Or just <br><span class="red">drop</span> <span class="stroke">by.</span></h2>
+    <div class="outro-row reveal">
+      <p>Eight offices across the western United States. Pull up to any of them and someone will take you on a walk-through of recent work. We'd rather meet face-to-face than over a Zoom.</p>
+      <a href="locations.html" class="btn btn-red" data-magnetic><span>Find an office</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mcclone-logo.svg" alt="McClone Construction">
+      <p>Personalized structural concrete services across the western United States. Since 1975.</p>
+    </div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="safety.html">Safety</a></li><li><a href="locations.html">Locations</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+    <div><h4>Work</h4><ul><li><a href="portfolio.html">Portfolio</a></li><li>By category</li><li>By region</li><li>MCC Connects</li></ul></div>
+    <div><h4>Corporate</h4><ul><li>5170 Hillsdale Cir</li><li>Suite B</li><li>El Dorado Hills, CA</li><li>(916) 358-5495</li></ul></div>
+    <div><h4>Licenses</h4><ul><li>CA · NV · CO</li><li>HI · UT · WA</li><li>OR · ID · TX</li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 McClone Construction Company</span><span>Contact · Avg response time 11 hours</span></div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

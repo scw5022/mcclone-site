@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — McClone Construction</title>
+<meta name="description" content="Every structure McClone has built — 1,108 projects across the western United States. Auto-updated from our project archive.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23CE0E2D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+<style>
+  /* Page-specific: portfolio sticky filter rail */
+  .sticky-filter { position: sticky; top: 0; z-index: 40; background: var(--bg); padding: 14px var(--pad-x); border-bottom: 1px solid var(--line); }
+  .sticky-filter-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .category-stack { display: flex; flex-direction: column; gap: 96px; padding: 64px var(--pad-x); }
+  .cat-block-inner { max-width: var(--max); margin: 0 auto; }
+  .cat-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); margin-bottom: 32px; }
+  .cat-name { font-family: 'Saira Condensed', sans-serif; font-size: clamp(36px, 4.5vw, 64px); font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; line-height: 1; }
+  .cat-name .red { color: var(--red); }
+  .cat-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--slate-2); text-align: right; line-height: 1.7; }
+  .cat-meta .num { font-family: 'Saira Condensed', sans-serif; font-size: 36px; color: var(--ink); display: block; line-height: 1; }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+
+<div class="cursor-preview" id="cursorPreview">
+  <div class="cursor-preview-img" id="cursorPreviewImg"></div>
+  <div class="cursor-preview-label" id="cursorPreviewLabel">Project</div>
+</div>
+
+<header class="float-nav" id="floatNav">
+  <a href="index.html" class="float-logo" aria-label="McClone home">
+    <img src="assets/mcclone-logo-dark.svg" alt="McClone Construction">
+  </a>
+  <div class="float-right">
+    <span class="float-pill">
+      <span class="live"><span class="pulse-dot"></span> <strong>14</strong> active jobs</span>
+      <span class="sep"></span>
+      <span class="live">(916) 358-5495</span>
+    </span>
+    <button class="menu-trigger" id="menuTrigger" data-magnetic>
+      <span>Menu</span>
+      <span class="bars"><span class="bar"></span><span class="bar"></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="menu-panel">
+    <div class="menu-head">
+      <a href="index.html"><img src="assets/mcclone-logo.svg" alt="McClone Construction"></a>
+      <button class="menu-close" id="menuClose"><span>Close</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="menu-body">
+      <div class="menu-links">
+        <a href="index.html" class="menu-link"><span class="num">01</span><span class="label">Home</span><span class="desc">The studio &amp; what we do</span></a>
+        <a href="about.html" class="menu-link"><span class="num">02</span><span class="label">About</span><span class="desc">History, culture, leadership</span></a>
+        <a href="services.html" class="menu-link"><span class="num">03</span><span class="label">Services</span><span class="desc">Formwork · Packages · Design-assist</span></a>
+        <a href="portfolio.html" class="menu-link"><span class="num">04</span><span class="label">Portfolio</span><span class="desc">Every structure we've built</span></a>
+        <a href="locations.html" class="menu-link"><span class="num">05</span><span class="label">Locations</span><span class="desc">CA · NV · CO · HI · UT · WA</span></a>
+        <a href="safety.html" class="menu-link"><span class="num">06</span><span class="label">Safety</span><span class="desc">Our most important number</span></a>
+        <a href="careers.html" class="menu-link"><span class="num">07</span><span class="label">Careers</span><span class="desc">Open positions across the West</span></a>
+        <a href="contact.html" class="menu-link"><span class="num">08</span><span class="label">Contact</span><span class="desc">Bids, RFPs, partnerships</span></a>
+      </div>
+      <aside class="menu-side">
+        <div class="menu-side-img" id="menuSideImg" style="background-image: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=800&q=80');"></div>
+        <div class="menu-side-meta">
+          <span class="label">Featured</span>
+          <span class="title" id="menuSideTitle">Currently pouring</span>
+          <span class="sub" id="menuSideSub">Maui Coast Hotel Expansion · Maui, HI</span>
+        </div>
+      </aside>
+    </div>
+    <div class="menu-foot">
+      <div class="menu-foot-left"><span>5170 Hillsdale Cir, El Dorado Hills, CA</span><span>(916) 358-5495</span></div>
+      <div><a href="#">LinkedIn</a> · <a href="#">Instagram</a> · <a href="#">Facebook</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== HERO LIGHT ============================== -->
+<section class="hero-light">
+  <div class="hero-light-inner">
+    <div class="hero-light-meta">
+      <span class="red">M04</span><span class="sep"></span>
+      <span>Portfolio</span><span>·</span>
+      <span>Auto-synced</span><span>·</span>
+      <span>2026.04.29 — 09:42 PT</span>
+    </div>
+    <h1 class="display word-reveal" data-reveal-on-load>
+      <span class="word">1,108</span><br>
+      <span class="word red">structures.</span><br>
+      <span class="word">Always</span> <span class="word outline">current.</span>
+    </h1>
+    <div class="hero-light-row">
+      <p class="hero-light-lede reveal">Every structure we've ever poured, indexed and live. Categories and project galleries draw <strong>directly from our project archive</strong> — drop new photos in the right folder and they appear here within minutes. <strong>No more out-of-date pages, no manual uploads.</strong></p>
+      <div class="reveal" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <span class="live-pill"><span class="pulse-dot green"></span> Live sync · OK</span>
+        <span class="live-pill" style="background: rgba(206,14,45,0.08); color: var(--red);"><span class="pulse-dot"></span> 14 in progress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== STICKY FILTER ============================== -->
+<div class="sticky-filter">
+  <div class="sticky-filter-inner" data-filter-group>
+    <div class="filters">
+      <span class="chip active">All <span class="count">1,108</span></span>
+      <span class="chip">Civil / Municipal <span class="count">214</span></span>
+      <span class="chip">Education <span class="count">96</span></span>
+      <span class="chip">Garage <span class="count">187</span></span>
+      <span class="chip">Hotel / Residential <span class="count">241</span></span>
+      <span class="chip">Medical <span class="count">152</span></span>
+      <span class="chip">Office / Retail <span class="count">142</span></span>
+      <span class="chip">Utility <span class="count">76</span></span>
+    </div>
+    <div class="filter-meta"><span class="live-dot"></span> <strong>1,108</strong> total · synced from SharePoint</div>
+  </div>
+</div>
+
+<!-- ============================== CATEGORY: HOTEL / RESIDENTIAL ============================== -->
+<div class="category-stack">
+
+  <section class="cat-block">
+    <div class="cat-block-inner">
+      <div class="cat-head">
+        <h2 class="cat-name reveal"><span class="red">/</span> Hotel <span style="opacity:0.4;">·</span> Residential</h2>
+        <div class="cat-meta reveal"><span class="num counter" data-target="241">0</span> projects · 1976—present</div>
+      </div>
+      <div class="mosaic">
+        <a href="#" class="tile span-7 reveal" data-preview="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=600&q=80" data-label="Maui Coast Hotel">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=1600&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1194</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">In progress</span>
+            <h3 class="tile-title">Maui Coast Hotel Expansion</h3>
+            <div class="tile-meta">Maui, HI <span class="dot"></span> 12,400 sq ft <span class="dot"></span> 2024</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-5 reveal" data-preview="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" data-label="Halewai'olu">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1155</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Senior Residences</span>
+            <h3 class="tile-title">Halewai'olu Senior Residences</h3>
+            <div class="tile-meta">Honolulu, HI <span class="dot"></span> 28,800 sq ft <span class="dot"></span> 2024</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600&q=80" data-label="Sky Ala Moana">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1565008576549-57569a49371d?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1108</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">High-Rise</span>
+            <h3 class="tile-title">Sky Ala Moana</h3>
+            <div class="tile-meta">Honolulu, HI <span class="dot"></span> 96.5k sq ft</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1564540583246-934409427776?w=600&q=80" data-label="Kokua">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1564540583246-934409427776?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1164</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Mixed-Use</span>
+            <h3 class="tile-title">Kokua</h3>
+            <div class="tile-meta">Honolulu, HI <span class="dot"></span> 2024</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" data-label="803 Waimanu">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1126</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Residential Tower</span>
+            <h3 class="tile-title">803 Waimanu</h3>
+            <div class="tile-meta">Honolulu, HI <span class="dot"></span> 2023</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1551038247-3d9af20df552?w=600&q=80" data-label="Populous Hotel">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1551038247-3d9af20df552?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1189</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Boutique Hotel</span>
+            <h3 class="tile-title">Populous Hotel</h3>
+            <div class="tile-meta">Hawaii <span class="dot"></span> 2024</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" data-label="Hyatt Centric Austin">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1125</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Hotel</span>
+            <h3 class="tile-title">Hyatt Centric Congress Avenue</h3>
+            <div class="tile-meta">Austin, TX <span class="dot"></span> 2022</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CATEGORY: MEDICAL ============================== -->
+  <section class="cat-block">
+    <div class="cat-block-inner">
+      <div class="cat-head">
+        <h2 class="cat-name reveal"><span class="red">/</span> Medical</h2>
+        <div class="cat-meta reveal"><span class="num counter" data-target="152">0</span> projects · 1980—present</div>
+      </div>
+      <div class="mosaic">
+        <a href="#" class="tile span-8 reveal" data-preview="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" data-label="Aurora Medical">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1800&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1087</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Hospital</span>
+            <h3 class="tile-title">Aurora Medical Tower</h3>
+            <div class="tile-meta">Aurora, CO <span class="dot"></span> 68,200 sq ft <span class="dot"></span> 2023</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&q=80" data-label="Sutter Medical Center">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1042</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Hospital</span>
+            <h3 class="tile-title">Sutter Medical Center</h3>
+            <div class="tile-meta">Sacramento, CA <span class="dot"></span> 2021</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=600&q=80" data-label="Banner Health Tower">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1067</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Medical Office</span>
+            <h3 class="tile-title">Banner Health Tower</h3>
+            <div class="tile-meta">Phoenix, AZ <span class="dot"></span> 2022</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600&q=80" data-label="UC Davis Health Pavilion">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1052</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Hospital Expansion</span>
+            <h3 class="tile-title">UC Davis Health Pavilion</h3>
+            <div class="tile-meta">Sacramento, CA <span class="dot"></span> 2021</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CATEGORY: GARAGE ============================== -->
+  <section class="cat-block">
+    <div class="cat-block-inner">
+      <div class="cat-head">
+        <h2 class="cat-name reveal"><span class="red">/</span> Parking <span style="opacity:0.4;">·</span> Garage</h2>
+        <div class="cat-meta reveal"><span class="num counter" data-target="187">0</span> projects · 1978—present</div>
+      </div>
+      <div class="mosaic">
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=600&q=80" data-label="Sacramento Civic">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1098</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Civic Garage</span>
+            <h3 class="tile-title">Sacramento Civic Garage</h3>
+            <div class="tile-meta">Sacramento, CA <span class="dot"></span> 7 levels <span class="dot"></span> 2023</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1573481078927-2d2c0e1adde0?w=600&q=80" data-label="Reno Convention Garage">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1573481078927-2d2c0e1adde0?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1073</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Convention Garage</span>
+            <h3 class="tile-title">Reno Convention Center Garage</h3>
+            <div class="tile-meta">Reno, NV <span class="dot"></span> 5 levels <span class="dot"></span> 2022</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1545459720-aac8509eb02c?w=600&q=80" data-label="Honolulu Airport Garage">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1545459720-aac8509eb02c?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1094</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Airport</span>
+            <h3 class="tile-title">Honolulu Airport Garage</h3>
+            <div class="tile-meta">Honolulu, HI <span class="dot"></span> 2023</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1564540583246-934409427776?w=600&q=80" data-label="UT Salt Lake Garage">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1564540583246-934409427776?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1081</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">University</span>
+            <h3 class="tile-title">U Utah East Campus Garage</h3>
+            <div class="tile-meta">Salt Lake City, UT <span class="dot"></span> 2022</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=600&q=80" data-label="Coors Garage">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1063</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Stadium</span>
+            <h3 class="tile-title">Coors Field Garage</h3>
+            <div class="tile-meta">Denver, CO <span class="dot"></span> 2021</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CATEGORY: OFFICE / RETAIL ============================== -->
+  <section class="cat-block">
+    <div class="cat-block-inner">
+      <div class="cat-head">
+        <h2 class="cat-name reveal"><span class="red">/</span> Office <span style="opacity:0.4;">·</span> Retail</h2>
+        <div class="cat-meta reveal"><span class="num counter" data-target="142">0</span> projects · 1981—present</div>
+      </div>
+      <div class="mosaic">
+        <a href="#" class="tile span-5 reveal" data-preview="https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=80" data-label="4411 San Felipe">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1448630360428-65456885c650?w=1200&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1142</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Office Tower</span>
+            <h3 class="tile-title">4411 San Felipe</h3>
+            <div class="tile-meta">Houston, TX <span class="dot"></span> 42k sq ft <span class="dot"></span> 2022</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-7 reveal" data-preview="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" data-label="Salesforce Tower Sacramento">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1119</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Class-A Office</span>
+            <h3 class="tile-title">Capitol Mall Tower</h3>
+            <div class="tile-meta">Sacramento, CA <span class="dot"></span> 2023</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CATEGORY: EDUCATION ============================== -->
+  <section class="cat-block">
+    <div class="cat-block-inner">
+      <div class="cat-head">
+        <h2 class="cat-name reveal"><span class="red">/</span> Education</h2>
+        <div class="cat-meta reveal"><span class="num counter" data-target="96">0</span> projects · 1985—present</div>
+      </div>
+      <div class="mosaic">
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=600&q=80" data-label="Folsom Lake College">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1112</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Community College</span>
+            <h3 class="tile-title">Folsom Lake College Center</h3>
+            <div class="tile-meta">Folsom, CA <span class="dot"></span> 2023</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=600&q=80" data-label="UNR Engineering">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1095</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">University</span>
+            <h3 class="tile-title">UNR Engineering Building</h3>
+            <div class="tile-meta">Reno, NV <span class="dot"></span> 2022</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-4 reveal" data-preview="https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80" data-label="Honolulu CC STEM">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1088</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">College</span>
+            <h3 class="tile-title">Honolulu CC STEM Building</h3>
+            <div class="tile-meta">Honolulu, HI <span class="dot"></span> 2022</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CATEGORY: CIVIL / MUNICIPAL ============================== -->
+  <section class="cat-block">
+    <div class="cat-block-inner">
+      <div class="cat-head">
+        <h2 class="cat-name reveal"><span class="red">/</span> Civil <span style="opacity:0.4;">·</span> Municipal</h2>
+        <div class="cat-meta reveal"><span class="num counter" data-target="214">0</span> projects · 1975—present</div>
+      </div>
+      <div class="mosaic">
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1575353258893-43e72d8d22e9?w=600&q=80" data-label="Folsom Dam Spillway">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1575353258893-43e72d8d22e9?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1031</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Public Works</span>
+            <h3 class="tile-title">Folsom Dam Auxiliary Spillway</h3>
+            <div class="tile-meta">Folsom, CA <span class="dot"></span> 2017</div>
+          </div>
+        </a>
+        <a href="#" class="tile span-6 reveal" data-preview="https://images.unsplash.com/photo-1545459720-aac8509eb02c?w=600&q=80" data-label="DEN Concourse">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1545459720-aac8509eb02c?w=1400&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1115</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Aviation</span>
+            <h3 class="tile-title">DEN Concourse C Expansion</h3>
+            <div class="tile-meta">Denver, CO <span class="dot"></span> 2023</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CATEGORY: UTILITY ============================== -->
+  <section class="cat-block">
+    <div class="cat-block-inner">
+      <div class="cat-head">
+        <h2 class="cat-name reveal"><span class="red">/</span> Utility</h2>
+        <div class="cat-meta reveal"><span class="num counter" data-target="76">0</span> projects · 1979—present</div>
+      </div>
+      <div class="mosaic">
+        <a href="#" class="tile span-12 reveal" data-preview="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=600&q=80" data-label="SMUD Substation">
+          <div class="tile-img" style="background-image: url('https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=1800&q=80');"></div>
+          <div class="tile-overlay"></div><div class="tile-frame"></div>
+          <span class="tile-num">№ 1054</span>
+          <span class="tile-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10M7 17 17 7"/></svg></span>
+          <div class="tile-content">
+            <span class="tile-cat">Power · Substation</span>
+            <h3 class="tile-title">SMUD Hedge Substation</h3>
+            <div class="tile-meta">Sacramento County, CA <span class="dot"></span> 2021</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================== CTA ============================== -->
+<section class="outro">
+  <div class="outro-inner">
+    <h2 class="reveal">Don't see <br><span class="red">your</span> <span class="stroke">project type?</span></h2>
+    <div class="outro-row reveal">
+      <p>The portfolio above is a small sample. Our 50-year archive includes structures across every commercial category. If you have something complex or unusual, we've probably already poured one.</p>
+      <a href="contact.html" class="btn btn-red" data-magnetic>
+        <span>Talk to pre-con</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/mcclone-logo.svg" alt="McClone Construction">
+      <p>Personalized structural concrete services across the western United States. Since 1975.</p>
+    </div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="safety.html">Safety</a></li><li><a href="locations.html">Locations</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+    <div><h4>Work</h4><ul><li><a href="portfolio.html">Portfolio</a></li><li>By category</li><li>By region</li><li>MCC Connects</li></ul></div>
+    <div><h4>Corporate</h4><ul><li>5170 Hillsdale Cir</li><li>Suite B</li><li>El Dorado Hills, CA</li><li>(916) 358-5495</li></ul></div>
+    <div><h4>Licenses</h4><ul><li>CA · NV · CO</li><li>HI · UT · WA</li><li>OR · ID · TX</li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 McClone Construction Company · All rights reserved</span><span>Portfolio · 1,108 structures · auto-synced from /project-photos</span></div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
